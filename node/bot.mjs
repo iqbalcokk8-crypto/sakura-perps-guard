@@ -149,19 +149,28 @@ export function planOrders({ equity, positions, targets, prices, flatten = false
     const price = prices.get(c.symbol);
     if (!Number.isFinite(price) || price <= 0) continue;
     const pos = positions.get(c.symbol) ?? { qty: 0, qtyText: '0' };
-    const targetFrac = flatten ? 0 : (targets.get(c.symbol) ?? 0);
+    let targetFrac = flatten ? 0 : (targets.get(c.symbol) ?? 0);
     const currentUsd = pos.qty * price;
+    // A sign flip closes first and opens on a later tick: venues may refuse
+    // one market order that crosses through zero, and a refused flip would
+    // leave the old position running against the new signal.
+    if (currentUsd !== 0 && targetFrac !== 0 && Math.sign(targetFrac) !== Math.sign(currentUsd)) {
+      targetFrac = 0;
+    }
     const deltaUsd = targetFrac * equity - currentUsd;
     const closing = targetFrac === 0 && Math.abs(currentUsd) > RISK.minOrderUsd;
     if (!closing && Math.abs(deltaUsd) < RISK.rebalanceBandFrac * equity) continue;
     let remaining = deltaUsd;
+    let plannedQty = 0;
     for (let guard = 0; guard < 14; guard += 1) {
       if (Math.abs(remaining) < Math.max(RISK.minOrderUsd, equity * 0.004)) break;
       const chunk = clamp(remaining, -RISK.maxOrderFrac * equity, RISK.maxOrderFrac * equity);
       const isFinalClose =
         targetFrac === 0 && Math.abs(chunk - remaining) < 1 && pos.qty !== 0;
+      // The final close chunk sends only what earlier chunks have not
+      // already planned to sell, never the full held quantity twice.
       const qtyText = isFinalClose
-        ? String(Math.abs(Number(pos.qtyText)))
+        ? String(Math.abs(Number(pos.qtyText)) - plannedQty)
         : floorToIncrement(Math.abs(chunk) / price, c.qtyIncrement);
       const qty = Number(qtyText);
       if (!(qty > 0)) break;
@@ -172,6 +181,7 @@ export function planOrders({ equity, positions, targets, prices, flatten = false
         estNotionalUsd: Math.round(qty * price * 100) / 100,
       });
       remaining -= Math.sign(chunk) * qty * price;
+      plannedQty += qty;
       if (isFinalClose) break;
     }
   }

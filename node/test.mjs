@@ -160,4 +160,17 @@ check('ordinary wiggle triggers no guard', () => {
   assert.equal(guardDecision(s, 99600, noonUtc + 7200000).flatten, false);
 });
 
+check('sign flip closes first, never crosses zero in one tick', () => {
+  const orders = planOrders({
+    equity: 100000,
+    positions: new Map([['BTC-PERP.HYPERLIQUID', { qty: 0.5, qtyText: '0.5' }]]),
+    targets: new Map([['BTC-PERP.HYPERLIQUID', -0.4]]),
+    prices: new Map([['BTC-PERP.HYPERLIQUID', 50000]]),
+  });
+  assert.ok(orders.length > 0, 'close orders planned');
+  assert.ok(orders.every((o) => o.side === 'sell'), 'only closing sells');
+  const sold = orders.reduce((a, o) => a + Number(o.qty), 0);
+  assert.ok(Math.abs(sold - 0.5) < 1e-9, `closes exactly the held qty, sold ${sold}`);
+});
+
 console.log(`\n${passed} checks passed`);
