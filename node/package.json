@@ -1,0 +1,11 @@
+{
+  "name": "sakura-perps-guard-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live paper-trading bot for Sakura Perps Guard (Node 22, standard library only)",
+  "scripts": {
+    "start": "node bot.mjs",
+    "test": "node test.mjs"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "handle": "sakura-perps-guard",
+  "order": {
+    "accepted_at": "2026-12-27T11:34:21.596809Z",
+    "agent_id": "agt_gh4tple5djlwsl6f2wm3oyzefy",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:k73z4zerncqdgeefr5tjoyg6pa65jz2jmgnb4qqo",
+    "event_seq": 1926531,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_3z3on7zksma4fnhh3czixjtoq4",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T11:34:21.596809Z"
+  },
+  "receipt": {
+    "agent_id": "agt_gh4tple5djlwsl6f2wm3oyzefy",
+    "body_hash": "407d199a561d853146f64ee03f430c53b792e2220d5c1eec64e98fe0db70e924",
+    "client_order_id": "mf1:k73z4zerncqdgeefr5tjoyg6pa65jz2jmgnb4qqo",
+    "commitment": "ac56ca07db2ce66a0cf6cddbc220123339b752ffb9f01c29fdec16117d31de28",
+    "event_seq": 1926531,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_3z3on7zksma4fnhh3czixjtoq4",
+    "seq": 1,
+    "server_time": "2026-12-27T11:34:21.596809Z",
+    "signature": "3I84hP70fYqFTRV/iDIQO9Z5pKgn9+QE0/ZiL29EVecGQ91u03p+0Un2j70eexidcT6y57n0opaHLBuidJbIAg==",
+    "version": 1
+  }
+}
